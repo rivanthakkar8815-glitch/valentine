@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Be My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  max-width: 350px;
+  width: 90%;
+  position: relative;
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+p {
+  color: #555;
+  font-size: 18px;
+}
+
+img {
+  width: 150px;
+  margin: 20px 0;
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+button {
+  border: none;
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+  font-size: 20px;
+}
+
+.no {
+  background: #ddd;
+  color: #333;
+  position: absolute;
+}
+
+/* SHAKE ANIMATION */
+@keyframes shake {
+  0% { transform: translate(0); }
+  20% { transform: translate(-6px, 0); }
+  40% { transform: translate(6px, 0); }
+  60% { transform: translate(-6px, 0); }
+  80% { transform: translate(6px, 0); }
+  100% { transform: translate(0); }
+}
+
+.no.shake {
+  animation: shake 0.3s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Be My Valentine 💘</h1>
+  <p>Will you be my Valentine?</p>
+
+  <img src="https://media.tenor.com/0AVbKGY_MxMAAAAi/peach-goma-love.gif" alt="cute bear" />
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClick()">Yes 💖</button>
+    <button class="no" onclick="noClick()">No 😢</button>
+  </div>
+</div>
+
+<!-- SCREAM SOUND -->
+<audio id="scream" src="https://www.myinstants.com/media/sounds/anime-wow-sound-effect.mp3"></audio>
+
+<script>
+let messages = [
+  "ARE YOU SURE 😱",
+  "NO NO NO 😭",
+  "PLEASEEE 🥺",
+  "I’M PANICKING 💔",
+  "AAAAAAA 😵"
+];
+
+let index = 0;
+
+function noClick() {
+  const noBtn = document.querySelector('.no');
+  const yesBtn = document.querySelector('.yes');
+  const scream = document.getElementById('scream');
+
+  // Change text
+  noBtn.innerText = messages[index];
+  index = (index + 1) % messages.length;
+
+  // Shake + scream
+  noBtn.classList.add('shake');
+  scream.currentTime = 0;
+  scream.play();
+
+  // Move randomly
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  // YES grows bigger
+  let size = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+  yesBtn.style.fontSize = (size + 6) + "px";
+}
+
+function yesClick() {
+  document.body.innerHTML = `
+  <div style="
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    font-family:Poppins,sans-serif;
+    text-align:center;
+  ">
+    <h1>YAYYYY 💕🥰</h1>
+    <p style="font-size:22px;">Best decision ever ❤️</p>
+    <img src="https://media.tenor.com/1Jf7l1s9pSMAAAAi/love.gif" width="200"/>
+  </div>
+  `;
+}
+</script>
+
+</body>
+</html>
+
